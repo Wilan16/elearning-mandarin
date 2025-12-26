@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login e-Learning Mandarin</title>
+
+<style>
+*{
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#1d2671,#c33764);
+}
+
+/* CARD */
+.card{
+  width: 360px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.35);
+  text-align: center;
+}
+
+h2{
+  color: #c33764;
+}
+
+p{
+  color: #555;
+}
+
+/* INPUT */
+input{
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+input:focus{
+  outline: none;
+  border-color: #c33764;
+}
+
+/* BUTTON */
+button{
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#1d2671,#c33764);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover{
+  opacity: .9;
+}
+
+.link{
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.link a{
+  color: #c33764;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* HIDE */
+.hidden{
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+  <h2>Login</h2>
+  <p>e-Learning Bahasa Mandarin</p>
+
+  <input type="text" id="loginUser" placeholder="Username">
+  <input type="password" id="loginPass" placeholder="Password">
+
+  <button onclick="login()">Masuk</button>
+
+  <div class="link">
+    Belum punya akun? <a onclick="showRegister()">Daftar</a>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="card hidden" id="registerBox">
+  <h2>Daftar</h2>
+  <p>Buat akun baru</p>
+
+  <input type="text" id="regUser" placeholder="Username">
+  <input type="password" id="regPass" placeholder="Password">
+
+  <button onclick="register()">Daftar</button>
+
+  <div class="link">
+    Sudah punya akun? <a onclick="showLogin()">Login</a>
+  </div>
+</div>
+
+<script>
+function login(){
+  const user = document.getElementById("loginUser").value;
+  const pass = document.getElementById("loginPass").value;
+
+  let users = JSON.parse(localStorage.getItem("users"));
+  const valid = users.find(u => u.username === user && u.password === pass);
+
+  if(valid){
+    // INI YANG PENTING
+    localStorage.setItem("isLogin", "true");
+
+    window.location.href = "index.html";
+  }else{
+    alert("Username atau password salah!");
+  }
+}
+</script>
+
+</body>
+</html>
